@@ -95,11 +95,13 @@ Repositori menyediakan `wasmer.toml` untuk PHP 8.3.4 dan `app.yaml.example` untu
 1. Salin `app.yaml.example` menjadi `app.yaml`. Isi `owner` dan `APP_URL` dengan namespace dan domain Wasmer Anda.
 2. Pertahankan `UPLOAD_DISK=public` dan `SHIPPING_PROOF_DISK=shipping-proofs`. Manifest memasang volume persisten Wasmer terpisah pada `/app/storage/app/public` untuk foto publik dan `/app/storage/app/shipping-proofs` untuk bukti privat. Jangan mengandalkan filesystem sementara aplikasi.
 3. Pastikan secret `APP_KEY` tersedia di pengaturan app Wasmer. Kredensial database dibuat oleh capability MySQL Wasmer; aplikasi membaca `DB_NAME` dan `DB_USERNAME` yang disediakan platform.
-4. Build aset dengan `npm ci && npm run build`, lalu deploy dari root proyek menggunakan `wasmer deploy --publish-package`. Jangan sertakan `.env`, dump SQL berisi data pengguna, atau folder dependency salinan seperti `database/vendor` ke paket kode.
+4. Build aset dengan `npm ci && npm run build`, lalu deploy dari root proyek menggunakan `wasmer deploy --publish-package`. `wasmer.toml` memakai daftar putih `[fs]`: hanya kode Laravel, `vendor/`, migrasi, `public/build`, dan `public/images` yang dipetakan. Folder lain seperti `.git`, `node_modules`, `tests`, `docs`, SQL lokal, unggahan lokal, dan cache runtime tidak masuk paket. Jangan mengubahnya menjadi pemetaan seluruh root (`"/app/" = "."`).
 5. Migrasi skema dijalankan oleh job `php artisan migrate --force` pada manifest. Untuk membawa data lama, impor data hanya ke database tujuan yang telah dipastikan kosong atau telah dicadangkan. Jangan mengimpor dump skema penuh ke database yang sudah memiliki tabel/migrasi.
 6. Untuk memindahkan foto lama satu kali, deploy volume dahulu, aktifkan akses S3 volume lewat `wasmer app volume enable-s3`, lalu unggah isi `storage/app/public` dengan struktur folder yang sama. Route `/storage/...` hanya menyajikan folder foto publik dan tidak menyajikan `shipping-proofs`. Setelah selesai, matikan lagi akses S3 volume bila tidak diperlukan. Akses tulis aplikasi berjalan melalui mount volume, bukan melalui credential S3.
 
 `wasmer.toml` menjalankan PHP dengan `server.php` sebagai router. Router ini memastikan permintaan foto yang belum ada di symlink storage tetap masuk ke route Laravel `/storage/...`, bukan langsung mendapat 404 dari server PHP.
+
+Dokumentasi resmi Wasmer menjelaskan pemetaan folder di `[fs]`, tetapi tidak mendokumentasikan sintaks `exclude` atau file `.wasmerignore`. Karena itu daftar putih pemetaan di atas dipakai agar file yang tidak diperlukan tidak dikemas. Lihat [Wasmer manifest: filesystem mappings](https://docs.wasmer.io/registry/manifest#fs).
 
 Database dan volume pada konfigurasi contoh berada di region `fr-roub1`, yang dapat menambah latensi bagi pengguna di Pidie. Volume Wasmer hanya untuk berkas; database tetap menggunakan MySQL terkelola.
 

@@ -14,12 +14,27 @@ use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SellerController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produk/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/toko/{store:slug}', [ProductController::class, 'store'])->name('stores.show');
 Route::post('/produk/{product}/ulasan', [ReviewController::class, 'store'])->middleware('auth')->name('reviews.store');
+Route::get('/storage/{path}', function (string $path) {
+    $isPublicMedia = preg_match('#\A(?:products|profile-photos|stores/(?:logos|banners))/[\w.-]+(?:/[\w.-]+)*\z#', $path) === 1
+        && ! in_array('..', explode('/', $path), true);
+
+    abort_unless($isPublicMedia, 404);
+
+    $disk = Storage::disk(config('filesystems.upload_disk', 'public'));
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path, null, [
+        'Cache-Control' => 'public, max-age=86400',
+        'X-Content-Type-Options' => 'nosniff',
+    ]);
+})->where('path', '.*')->name('storage.public');
 
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [AuthController::class, 'loginForm'])->name('login');

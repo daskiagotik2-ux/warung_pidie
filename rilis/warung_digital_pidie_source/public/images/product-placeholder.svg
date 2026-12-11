@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" fill="none">
-  <rect width="900" height="700" fill="#F2F4F2"/>
-  <circle cx="450" cy="315" r="115" fill="#E8D59D"/>
-  <path d="M385 300h130l-14 92h-102l-14-92Z" fill="#102D4B"/>
-  <path d="M407 300c0-25 19-45 43-45s43 20 43 45" stroke="#102D4B" stroke-width="16" stroke-linecap="round"/>
-  <path d="M427 333h46" stroke="#EAB637" stroke-width="12" stroke-linecap="round"/>
-  <text x="450" y="500" fill="#102D4B" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle">PRODUK UMKM PIDIE</text>
-</svg>

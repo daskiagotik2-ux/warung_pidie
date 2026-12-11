@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Warung Digital Pidie') | Warung Digital Pidie</title>
     <meta name="description" content="@yield('meta_description', 'Belanja produk asli anak bangsa. Temukan produk berkualitas dari UMKM lokal Kabupaten Pidie.')">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-aceh-pidie.jpg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -94,8 +95,8 @@
                             <button class="nav-account-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="navAccountMenu" data-account-menu-trigger>
                                 <span class="nav-account-avatar" aria-hidden="true">
                                     <span class="nav-account-initials @if(!$navUser->profile_photo_path) is-visible @endif">{{ $navInitials }}</span>
-                                    @if($navUser->profile_photo_path)
-                                        <img src="{{ asset('storage/'.$navUser->profile_photo_path) }}" alt="" data-account-avatar-image>
+                                    @if($navUser->profile_photo_url)
+                                        <img src="{{ $navUser->profile_photo_url }}" alt="" data-account-avatar-image>
                                     @endif
                                     <span class="nav-account-online"></span>
                                 </span>
@@ -141,6 +142,63 @@
                 </div>
             </div>
         </div>
+    </nav>
+    <nav class="mobile-bottom-nav" aria-label="Navigasi utama">
+        @auth
+            @if(auth()->user()->role === 'admin')
+                <a class="mobile-nav-item {{ request()->routeIs('dashboard') ? 'is-active' : '' }}" href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif>
+                    <i class="bi bi-speedometer2" aria-hidden="true"></i><span>Ringkasan</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('admin.users') ? 'is-active' : '' }}" href="{{ route('admin.users') }}" @if(request()->routeIs('admin.users')) aria-current="page" @endif>
+                    <i class="bi bi-people" aria-hidden="true"></i><span>Pengguna</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('admin.products') ? 'is-active' : '' }}" href="{{ route('admin.products') }}" @if(request()->routeIs('admin.products')) aria-current="page" @endif>
+                    <i class="bi bi-box-seam" aria-hidden="true"></i><span>Produk</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('admin.orders') ? 'is-active' : '' }}" href="{{ route('admin.orders') }}" @if(request()->routeIs('admin.orders')) aria-current="page" @endif>
+                    <i class="bi bi-receipt" aria-hidden="true"></i><span>Pesanan</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('account.*') ? 'is-active' : '' }}" href="{{ route('account.edit') }}" @if(request()->routeIs('account.*')) aria-current="page" @endif>
+                    <i class="bi bi-person" aria-hidden="true"></i><span>Akun</span>
+                </a>
+            @else
+                <a class="mobile-nav-item {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>
+                    <i class="bi bi-house" aria-hidden="true"></i><span>Beranda</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('products.*') ? 'is-active' : '' }}" href="{{ route('products.index') }}" @if(request()->routeIs('products.*')) aria-current="page" @endif>
+                    <i class="bi bi-search" aria-hidden="true"></i><span>Cari</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('wishlist.*') ? 'is-active' : '' }}" href="{{ route('wishlist.index') }}" @if(request()->routeIs('wishlist.*')) aria-current="page" @endif>
+                    <i class="bi bi-heart" aria-hidden="true"></i><span>Favorit</span>
+                </a>
+                <a class="mobile-nav-item {{ request()->routeIs('cart.*', 'checkout.*') ? 'is-active' : '' }}" href="{{ route('cart.index') }}" @if(request()->routeIs('cart.*', 'checkout.*')) aria-current="page" @endif>
+                    <i class="bi bi-bag" aria-hidden="true"></i><span>Keranjang</span>
+                </a>
+                @php
+                    $mobileAccountActive = request()->routeIs('dashboard', 'account.*', 'orders.*', 'addresses.*', 'seller.*');
+                    $mobileAccountUrl = auth()->user()->role === 'seller' ? route('seller.dashboard') : route('dashboard');
+                @endphp
+                <a class="mobile-nav-item {{ $mobileAccountActive ? 'is-active' : '' }}" href="{{ $mobileAccountUrl }}" @if($mobileAccountActive) aria-current="page" @endif>
+                    <i class="bi bi-person" aria-hidden="true"></i><span>Akun</span>
+                </a>
+            @endif
+        @else
+            <a class="mobile-nav-item {{ request()->routeIs('home') ? 'is-active' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>
+                <i class="bi bi-house" aria-hidden="true"></i><span>Beranda</span>
+            </a>
+            <a class="mobile-nav-item {{ request()->routeIs('products.*') ? 'is-active' : '' }}" href="{{ route('products.index') }}" @if(request()->routeIs('products.*')) aria-current="page" @endif>
+                <i class="bi bi-search" aria-hidden="true"></i><span>Cari</span>
+            </a>
+            <a class="mobile-nav-item" href="{{ route('home') }}#kategori">
+                <i class="bi bi-grid" aria-hidden="true"></i><span>Kategori</span>
+            </a>
+            <a class="mobile-nav-item {{ request()->routeIs('cart.*', 'checkout.*') ? 'is-active' : '' }}" href="{{ route('cart.index') }}" @if(request()->routeIs('cart.*', 'checkout.*')) aria-current="page" @endif>
+                <i class="bi bi-bag" aria-hidden="true"></i><span>Keranjang</span>
+            </a>
+            <a class="mobile-nav-item {{ request()->routeIs('login') ? 'is-active' : '' }}" href="{{ route('login') }}" @if(request()->routeIs('login')) aria-current="page" @endif>
+                <i class="bi bi-person" aria-hidden="true"></i><span>Masuk</span>
+            </a>
+        @endauth
     </nav>
 
     @if(session('success') || session('info') || $errors->any())

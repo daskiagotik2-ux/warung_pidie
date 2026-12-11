@@ -23,10 +23,11 @@ class AccountController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             $oldPhoto = $user->profile_photo_path;
-            $data['profile_photo_path'] = $request->file('profile_photo')->store('profile-photos', 'public');
+            $uploadDisk = config('filesystems.upload_disk', 'public');
+            $data['profile_photo_path'] = $request->file('profile_photo')->store('profile-photos', $uploadDisk);
             $user->update($data);
             if ($oldPhoto) {
-                Storage::disk('public')->delete($oldPhoto);
+                Storage::disk($uploadDisk)->delete($oldPhoto);
             }
         } else {
             $user->update($data);

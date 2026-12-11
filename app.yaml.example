@@ -1,0 +1,38 @@
+kind: wasmer.io/App.v0
+owner: your-wasmer-username
+name: warung-digital-pidie-new
+package: .
+env:
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://warung-digital-pidie-new-your-wasmer-username.wasmer.app
+  DB_CONNECTION: mysql
+  LOG_CHANNEL: stderr
+  UPLOAD_DISK: public
+  SHIPPING_PROOF_DISK: shipping-proofs
+  SESSION_DRIVER: cookie
+  SESSION_SECURE_COOKIE: "true"
+capabilities:
+  database:
+    engine: mysql
+locality:
+  regions:
+    - fr-roub1
+scaling:
+  mode: single_concurrency
+volumes:
+  - name: uploads
+    mount: /app/storage/app/public
+  - name: shipping-proofs
+    mount: /app/storage/app/shipping-proofs
+jobs:
+  - name: storage-link
+    trigger: post-deployment
+    action:
+      execute:
+        command: php artisan storage:link --force
+  - name: migrate
+    trigger: post-deployment
+    action:
+      execute:
+        command: php artisan migrate --force

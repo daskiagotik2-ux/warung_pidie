@@ -84,7 +84,7 @@
                     <h2>Ringkasan Pesanan</h2>
                     @foreach($cart->items as $item)
                         <div class="checkout-product">
-                            <img src="{{ $item->product->image ? (str_starts_with($item->product->image, 'http') ? $item->product->image : asset('storage/'.$item->product->image)) : asset('images/product-placeholder.svg') }}" alt="{{ $item->product->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}">
+                            <img src="{{ $item->product->image_url ?: asset('images/product-placeholder.svg') }}" alt="{{ $item->product->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}">
                             <div class="checkout-product-info">
                                 <b>{{ $item->product->name }}</b>
                                 <small>{{ $item->product->store->name }}</small>

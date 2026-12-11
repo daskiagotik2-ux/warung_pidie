@@ -1,7 +1,5 @@
 @php
-    $image = $product->image
-        ? (str_starts_with($product->image, 'http') ? $product->image : asset('storage/'.$product->image))
-        : asset('images/product-placeholder.svg');
+    $image = $product->image_url ?: asset('images/product-placeholder.svg');
 @endphp
 <article class="product-card">
     <a class="product-image" href="{{ route('products.show', $product) }}">

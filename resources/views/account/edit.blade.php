@@ -15,8 +15,8 @@
 
                 <section class="profile-summary-card" aria-labelledby="profile-summary-title">
                     <div class="profile-avatar-wrap">
-                        @if($user->profile_photo_path)
-                            <img class="profile-avatar" src="{{ asset('storage/'.$user->profile_photo_path) }}" alt="Foto profil {{ $user->name }}" data-profile-photo-preview>
+                        @if($user->profile_photo_url)
+                            <img class="profile-avatar" src="{{ $user->profile_photo_url }}" alt="Foto profil {{ $user->name }}" data-profile-photo-preview>
                             <span class="profile-avatar-initials d-none" data-profile-initials>{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
                         @else
                             <img class="profile-avatar d-none" src="" alt="Pratinjau foto profil" data-profile-photo-preview>

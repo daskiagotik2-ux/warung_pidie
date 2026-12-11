@@ -61,8 +61,8 @@ class SellerController extends Controller
             ...$data,
             'slug' => $slug,
             'owner_name' => $data['owner_name'] ?? $request->user()->name,
-            'banner' => $request->file('banner')?->store('stores/banners', 'public'),
-            'logo' => $request->file('logo')?->store('stores/logos', 'public'),
+            'banner' => $request->file('banner')?->store('stores/banners', config('filesystems.upload_disk', 'public')),
+            'logo' => $request->file('logo')?->store('stores/logos', config('filesystems.upload_disk', 'public')),
         ]);
 
         return redirect()->route('dashboard')->with('success', 'Toko berhasil dibuat. Tambahkan produk pertama Anda!');
@@ -83,12 +83,12 @@ class SellerController extends Controller
             'logo' => ['nullable', 'image', 'max:2048'],
         ]);
         if ($request->hasFile('banner')) {
-            $data['banner'] = $request->file('banner')->store('stores/banners', 'public');
+            $data['banner'] = $request->file('banner')->store('stores/banners', config('filesystems.upload_disk', 'public'));
         } else {
             unset($data['banner']);
         }
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('stores/logos', 'public');
+            $data['logo'] = $request->file('logo')->store('stores/logos', config('filesystems.upload_disk', 'public'));
         } else {
             unset($data['logo']);
         }
@@ -132,7 +132,7 @@ class SellerController extends Controller
         }
         $data = $this->validatedProduct($request);
         $data['slug'] = $this->uniqueSlug($data['name']);
-        $data['image'] = $request->file('image')?->store('products', 'public');
+        $data['image'] = $request->file('image')?->store('products', config('filesystems.upload_disk', 'public'));
         $request->user()->store->products()->create($data);
 
         return redirect()->route('seller.products.index')->with('success', 'Produk berhasil ditambahkan.');
@@ -156,7 +156,7 @@ class SellerController extends Controller
             $data['slug'] = $this->uniqueSlug($data['name'], $product->id);
         }
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = $request->file('image')->store('products', config('filesystems.upload_disk', 'public'));
         }
         $product->update($data);
 
@@ -198,10 +198,11 @@ class SellerController extends Controller
             'shipping_proof.max' => 'Ukuran bukti pengiriman maksimal 5 MB.',
         ]);
         abort_unless($item->product && $item->product->store_id === $request->user()->store?->id, 403);
+        $proofDisk = config('filesystems.shipping_proof_disk') ?: config('filesystems.upload_disk', 'public');
         $newProofPath = null;
         $oldProofPath = null;
         try {
-            DB::transaction(function () use ($request, $item, $data, &$newProofPath, &$oldProofPath) {
+            DB::transaction(function () use ($request, $item, $data, $proofDisk, &$newProofPath, &$oldProofPath) {
                 $order = Order::whereKey($item->order_id)->lockForUpdate()->firstOrFail();
                 $orderItem = OrderItem::whereKey($item->id)->lockForUpdate()->firstOrFail();
                 abort_if(in_array($order->status, ['cancelled', 'completed'], true), 422, 'Pesanan ini tidak dapat diproses kembali.');
@@ -215,7 +216,10 @@ class SellerController extends Controller
 
                 $itemData = ['status' => $data['status']];
                 if ($data['status'] === 'shipped') {
-                    $newProofPath = $request->file('shipping_proof')->store('shipping-proofs', 'local');
+                    $newProofPath = $request->file('shipping_proof')->store('shipping-proofs', [
+                        'disk' => $proofDisk,
+                        'visibility' => 'private',
+                    ]);
                     if (! $newProofPath) {
                         throw new RuntimeException('Bukti pengiriman tidak dapat disimpan.');
                     }
@@ -241,13 +245,13 @@ class SellerController extends Controller
             });
         } catch (Throwable $exception) {
             if ($newProofPath) {
-                Storage::disk('local')->delete($newProofPath);
+                Storage::disk($proofDisk)->delete($newProofPath);
             }
             throw $exception;
         }
 
         if ($oldProofPath && $oldProofPath !== $newProofPath) {
-            Storage::disk('local')->delete($oldProofPath);
+            Storage::disk($proofDisk)->delete($oldProofPath);
         }
 
         return back()->with('success', 'Status pemenuhan produk diperbarui.');
@@ -255,6 +259,11 @@ class SellerController extends Controller
 
     private function validatedProduct(Request $request): array
     {
+        $request->merge([
+            'price' => $this->normalizeIntegerInput($request->input('price')),
+            'stock' => $this->normalizeIntegerInput($request->input('stock')),
+        ]);
+
         return $request->validate([
             'name' => ['required', 'string', 'max:160'],
             'category_id' => ['required', 'exists:categories,id'],
@@ -263,6 +272,39 @@ class SellerController extends Controller
             'stock' => ['required', 'integer', 'min:0'],
             'image' => ['nullable', 'image', 'max:3072'],
         ]);
+    }
+
+    private function normalizeIntegerInput(mixed $value): mixed
+    {
+        if (is_null($value)) {
+            return null;
+        }
+
+        if (is_int($value)) {
+            return $value;
+        }
+
+        if (! is_string($value) && ! is_numeric($value)) {
+            return $value;
+        }
+
+        $value = trim((string) $value);
+        if ($value === '') {
+            return null;
+        }
+
+        $value = str_replace([' ', 'Rp', 'rp'], '', $value);
+        $value = preg_replace('/[^0-9.,]/', '', $value);
+
+        if ($value === '') {
+            return null;
+        }
+
+        if (str_contains($value, '.') || str_contains($value, ',')) {
+            $value = str_replace(['.', ','], '', $value);
+        }
+
+        return (int) $value;
     }
 
     private function uniqueSlug(string $name, ?int $ignoreId = null): string

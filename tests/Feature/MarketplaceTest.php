@@ -6,6 +6,8 @@ use App\Models\Review;
 use App\Models\ShippingRate;
 use App\Models\Store;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 beforeEach(function () {
     $this->category = Category::create(['name' => 'Kopi & Teh', 'slug' => 'kopi-teh', 'icon' => 'bi-cup']);
     $this->seller = User::factory()->create(['role' => 'seller']);
@@ -508,6 +510,50 @@ it('allows a seller to create, edit, and remove only their own products', functi
     $this->assertDatabaseMissing('products', ['id' => $created->id]);
 });
 
+it('stores product photos on the configured disk and renders the disk URL', function () {
+    Storage::fake('s3');
+    config(['filesystems.upload_disk' => 's3']);
+
+    $this->actingAs($this->seller)->post(route('seller.products.store'), [
+        'name' => 'Kopi Bergambar',
+        'category_id' => $this->category->id,
+        'description' => 'Kopi lokal dengan foto produk.',
+        'price' => 50000,
+        'stock' => 4,
+        'image' => UploadedFile::fake()->create('kopi.jpg', 10, 'image/jpeg'),
+    ])->assertRedirect(route('seller.products.index'));
+
+    $product = Product::where('name', 'Kopi Bergambar')->firstOrFail();
+    Storage::disk('s3')->assertExists($product->image);
+
+    $this->get(route('products.show', $product))
+        ->assertOk()
+        ->assertSee(Storage::disk('s3')->url($product->image), false);
+});
+
+it('keeps local product photo URLs relative to the current host', function () {
+    config([
+        'filesystems.upload_disk' => 'public',
+        'filesystems.disks.public.url' => '/storage',
+    ]);
+
+    $product = new Product(['image' => 'products/kopi.jpg']);
+
+    expect($product->image_url)->toBe('/storage/products/kopi.jpg');
+});
+
+it('serves public uploads without exposing shipping proofs', function () {
+    config(['filesystems.upload_disk' => 'public']);
+    Storage::fake('public');
+    Storage::disk('public')->put('products/sample.jpg', 'public image');
+    Storage::disk('public')->put('shipping-proofs/private.jpg', 'private proof');
+
+    $this->get('/storage/products/sample.jpg')
+        ->assertOk()
+        ->assertStreamedContent('public image');
+    $this->get('/storage/shipping-proofs/private.jpg')->assertNotFound();
+});
+
 it('preserves products and stores referenced by order history', function () {
     $buyer = User::factory()->create(['role' => 'buyer']);
     $this->actingAs($buyer)->post(route('cart.store', $this->product), ['quantity' => 1]);
@@ -571,7 +617,8 @@ it('registers a seller and guides them through opening a store', function () {
 });
 
 it('stores shop profile images and lets admins edit store details', function () {
-    \Illuminate\Support\Facades\Storage::fake('public');
+    \Illuminate\Support\Facades\Storage::fake('s3');
+    config(['filesystems.upload_disk' => 's3']);
     $seller = User::factory()->create(['role' => 'seller']);
     $this->actingAs($seller)->post(route('seller.store.create'), [
         'name' => 'Anyaman Pidie',
@@ -587,10 +634,17 @@ it('stores shop profile images and lets admins edit store details', function () 
     $store = $seller->fresh()->store;
     expect($store->banner)->not->toBeNull()
         ->and($store->logo)->not->toBeNull();
-    \Illuminate\Support\Facades\Storage::disk('public')->assertExists($store->banner);
-    \Illuminate\Support\Facades\Storage::disk('public')->assertExists($store->logo);
+    \Illuminate\Support\Facades\Storage::disk('s3')->assertExists($store->banner);
+    \Illuminate\Support\Facades\Storage::disk('s3')->assertExists($store->logo);
+    expect($store->banner_url)->toBe(\Illuminate\Support\Facades\Storage::disk('s3')->url($store->banner))
+        ->and($store->logo_url)->toBe(\Illuminate\Support\Facades\Storage::disk('s3')->url($store->logo));
 
-    $this->get(route('home'))->assertOk()->assertSee('Anyaman Pidie')->assertSee('Usaha Keluarga Pidie');
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Anyaman Pidie')
+        ->assertSee('Usaha Keluarga Pidie')
+        ->assertSee($store->banner_url, false)
+        ->assertSee($store->logo_url, false);
 
     $admin = User::factory()->create(['role' => 'admin']);
     $this->actingAs($admin)
@@ -786,7 +840,12 @@ it('allows a seller to progress fulfillment for their order items', function () 
     $this->actingAs($this->seller)->patch(route('seller.orders.items.update', $item), ['status' => 'processing'])
         ->assertRedirect();
     $this->get(route('orders.show', $item->order_id))->assertOk()->assertSee('Rincian pengiriman');
-    \Illuminate\Support\Facades\Storage::fake('local');
+    \Illuminate\Support\Facades\Storage::fake('s3');
+    \Illuminate\Support\Facades\Storage::fake('shipping-proofs');
+    config([
+        'filesystems.upload_disk' => 's3',
+        'filesystems.shipping_proof_disk' => 'shipping-proofs',
+    ]);
     $this->patch(route('seller.orders.items.update', $item), ['status' => 'shipped'])
         ->assertSessionHasErrors(['courier_name', 'shipping_proof']);
     $this->patch(route('seller.orders.items.update', $item), [
@@ -802,7 +861,7 @@ it('allows a seller to progress fulfillment for their order items', function () 
     $this->assertSame('Kurir Toko', $item->courier_name);
     $this->assertSame('RESI123', $item->tracking_number);
     $this->assertNotNull($item->shipped_at);
-    \Illuminate\Support\Facades\Storage::disk('local')->assertExists($item->shipping_proof_path);
+    \Illuminate\Support\Facades\Storage::disk('shipping-proofs')->assertExists($item->shipping_proof_path);
     $this->assertDatabaseHas('orders', ['id' => $item->order_id, 'status' => 'shipped']);
     $this->actingAs($buyer)
         ->get(route('orders.show', $item->order_id))
@@ -850,7 +909,8 @@ it('lets buyers manage their own addresses and keep one primary address', functi
 });
 
 it('lets buyers update profile photos and change passwords using the current password', function () {
-    \Illuminate\Support\Facades\Storage::fake('public');
+    \Illuminate\Support\Facades\Storage::fake('s3');
+    config(['filesystems.upload_disk' => 's3']);
     $buyer = User::factory()->create(['role' => 'buyer']);
     $this->actingAs($buyer)->patch(route('account.update'), [
         'name' => $buyer->name,
@@ -861,7 +921,12 @@ it('lets buyers update profile photos and change passwords using the current pas
 
     $photoPath = $buyer->fresh()->profile_photo_path;
     expect($photoPath)->not->toBeNull();
-    \Illuminate\Support\Facades\Storage::disk('public')->assertExists($photoPath);
+    \Illuminate\Support\Facades\Storage::disk('s3')->assertExists($photoPath);
+    expect($buyer->fresh()->profile_photo_url)
+        ->toBe(\Illuminate\Support\Facades\Storage::disk('s3')->url($photoPath));
+    $this->get(route('account.edit'))
+        ->assertOk()
+        ->assertSee($buyer->fresh()->profile_photo_url, false);
 
     $this->patch(route('account.password.update'), [
         'current_password' => 'password',

@@ -687,7 +687,7 @@
 <section class="bestseller-section section-space">
     <div class="container">
         <div class="section-heading"><div><span class="section-kicker">Karya lokal pilihan</span><h2>Kenali Produk Unggulan Pidie</h2><p>Jelajahi produk UMKM yang siap kamu dukung.</p></div></div>
-        <div class="row g-4">@foreach($bestSellers as $product)<div class="col-md-6 col-lg-3"><a class="bestseller-card" href="{{ route('products.show', $product) }}"><span class="best-rank">PIDIE</span><img src="{{ $product->image ? (str_starts_with($product->image, 'http') ? $product->image : asset('storage/'.$product->image)) : asset('images/product-placeholder.svg') }}" alt="{{ $product->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}"><div><small>{{ $product->category->name }}</small><h3>{{ $product->name }}</h3><b>Rp{{ number_format($product->price, 0, ',', '.') }}</b><span>@if($product->reviews_count > 0)<i class="bi bi-star-fill"></i> {{ number_format($product->average_rating, 1) }}@else Produk baru @endif <small>· {{ $product->sold_count }} terjual</small></span></div><i class="bi bi-arrow-up-right best-arrow"></i></a></div>@endforeach</div>
+        <div class="row g-4">@foreach($bestSellers as $product)<div class="col-md-6 col-lg-3"><a class="bestseller-card" href="{{ route('products.show', $product) }}"><span class="best-rank">PIDIE</span><img src="{{ $product->image_url ?: asset('images/product-placeholder.svg') }}" alt="{{ $product->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}"><div><small>{{ $product->category->name }}</small><h3>{{ $product->name }}</h3><b>Rp{{ number_format($product->price, 0, ',', '.') }}</b><span>@if($product->reviews_count > 0)<i class="bi bi-star-fill"></i> {{ number_format($product->average_rating, 1) }}@else Produk baru @endif <small>· {{ $product->sold_count }} terjual</small></span></div><i class="bi bi-arrow-up-right best-arrow"></i></a></div>@endforeach</div>
     </div>
 </section>
 
@@ -706,13 +706,13 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <article class="store-card-premium">
                         <div class="store-card-cover">
-                            <img src="{{ $store->banner ? (str_starts_with($store->banner, 'http') ? $store->banner : asset('storage/'.$store->banner)) : ($store->featuredProduct?->image ? (str_starts_with($store->featuredProduct->image, 'http') ? $store->featuredProduct->image : asset('storage/'.$store->featuredProduct->image)) : asset('images/product-placeholder.svg')) }}" alt="Foto {{ $store->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}">
+                            <img src="{{ $store->banner_url ?: ($store->featuredProduct?->image_url ?: asset('images/product-placeholder.svg')) }}" alt="Foto {{ $store->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}">
                             <span class="store-card-badge"><i class="bi bi-patch-check-fill"></i> UMKM Pidie</span>
                         </div>
                         <div class="store-card-content">
                             <div class="store-card-identity">
-                                @if($store->logo)
-                                    <img class="store-card-logo" src="{{ str_starts_with($store->logo, 'http') ? $store->logo : asset('storage/'.$store->logo) }}" alt="Logo {{ $store->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}">
+                                @if($store->logo_url)
+                                    <img class="store-card-logo" src="{{ $store->logo_url }}" alt="Logo {{ $store->name }}" loading="lazy" decoding="async" data-fallback-src="{{ asset('images/product-placeholder.svg') }}">
                                 @else
                                     <span class="store-card-logo store-card-logo-icon" aria-hidden="true"><i class="bi bi-shop-window"></i></span>
                                 @endif

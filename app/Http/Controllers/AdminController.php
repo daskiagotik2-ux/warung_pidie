@@ -155,12 +155,12 @@ class AdminController extends Controller
             'logo' => ['nullable', 'image', 'max:2048'],
         ]);
         if ($request->hasFile('banner')) {
-            $data['banner'] = $request->file('banner')->store('stores/banners', 'public');
+            $data['banner'] = $request->file('banner')->store('stores/banners', config('filesystems.upload_disk', 'public'));
         } else {
             unset($data['banner']);
         }
         if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('stores/logos', 'public');
+            $data['logo'] = $request->file('logo')->store('stores/logos', config('filesystems.upload_disk', 'public'));
         } else {
             unset($data['logo']);
         }

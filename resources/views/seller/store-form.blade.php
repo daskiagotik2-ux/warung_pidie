@@ -88,7 +88,7 @@
                 <div class="store-profile-field">
                     <label for="store-banner"><span>Foto atau Banner Toko</span></label>
                     <div class="store-upload-box">
-                        <img data-store-preview="store-banner" src="{{ isset($store) && $store->banner ? asset('storage/'.$store->banner) : asset('images/umkm-local-optimized.jpg') }}" alt="Pratinjau banner toko">
+                        <img data-store-preview="store-banner" src="{{ isset($store) && $store->banner_url ? $store->banner_url : asset('images/umkm-local-optimized.jpg') }}" alt="Pratinjau banner toko">
                         <label class="store-upload-trigger" for="store-banner"><i class="bi bi-cloud-arrow-up"></i> Pilih foto banner</label>
                         <input id="store-banner" type="file" name="banner" accept="image/*" data-preview-target="store-banner">
                     </div>
@@ -97,7 +97,7 @@
                 <div class="store-profile-field">
                     <label for="store-logo"><span>Logo Toko <small>(opsional)</small></span></label>
                     <div class="store-upload-box store-upload-box-logo">
-                        <img data-store-preview="store-logo" src="{{ isset($store) && $store->logo ? (str_starts_with($store->logo, 'http') ? $store->logo : asset('storage/'.$store->logo)) : asset('images/product-placeholder.svg') }}" alt="Pratinjau logo toko">
+                        <img data-store-preview="store-logo" src="{{ isset($store) && $store->logo_url ? $store->logo_url : asset('images/product-placeholder.svg') }}" alt="Pratinjau logo toko">
                         <label class="store-upload-trigger" for="store-logo"><i class="bi bi-cloud-arrow-up"></i> Pilih logo toko</label>
                         <input id="store-logo" type="file" name="logo" accept="image/*" data-preview-target="store-logo">
                     </div>

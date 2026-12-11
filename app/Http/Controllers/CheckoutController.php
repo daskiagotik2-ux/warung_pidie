@@ -313,11 +313,13 @@ class CheckoutController extends Controller
             $user->role === 'admin' || $item->order->user_id === $user->id || $isSellerItem,
             403
         );
-        abort_unless($item->shipping_proof_path && Storage::disk('local')->exists($item->shipping_proof_path), 404);
+        $proofDisk = config('filesystems.shipping_proof_disk') ?: config('filesystems.upload_disk', 'public');
+        $disk = Storage::disk($proofDisk);
+        abort_unless($item->shipping_proof_path && $disk->exists($item->shipping_proof_path), 404);
 
-        return response()->file(Storage::disk('local')->path($item->shipping_proof_path), [
+        return $disk->response($item->shipping_proof_path, null, [
             'Cache-Control' => 'private, no-store',
             'X-Content-Type-Options' => 'nosniff',
-        ]);
+        ], 'inline');
     }
 }

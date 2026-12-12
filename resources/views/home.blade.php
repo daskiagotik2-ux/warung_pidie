@@ -499,6 +499,79 @@
     @media(prefers-reduced-motion:reduce){.store-card-premium,.store-card-cover>img,.store-card-button,.store-card-button i{transition:none}}
 </style>
 @endpush
+@push('styles')
+<style>
+    html[data-theme=dark]{--hero-cream:var(--color-background);--hero-night:var(--color-background);--hero-deep:var(--color-surface-muted);--hero-mid:var(--surface);--hero-horizon:#214474}
+    html[data-theme=dark] #intro{background:var(--color-background);color:var(--text-primary)}
+    html[data-theme=dark] .intro-title,
+    html[data-theme=dark] .intro-skip{color:var(--text-primary)}
+    html[data-theme=dark] .intro-greeting,
+    html[data-theme=dark] .intro-title span{color:var(--text-danger)}
+    html[data-theme=dark] .intro-hint{color:var(--text-secondary)}
+    html[data-theme=dark] .intro-tagline{color:var(--text-accent)}
+    html[data-theme=dark] .intro-logo{background:#fff}
+    html[data-theme=dark] .category-section,
+    html[data-theme=dark] .district-section,
+    html[data-theme=dark] .featured-stores,
+    html[data-theme=dark] .about-section{background:var(--color-surface-muted)}
+    html[data-theme=dark] .category-list,
+    html[data-theme=dark] .district-search-card,
+    html[data-theme=dark] .store-card-premium,
+    html[data-theme=dark] .about-caption,
+    html[data-theme=dark] .about-points>div>i{border-color:var(--border);background:var(--surface);color:var(--text-primary)}
+    html[data-theme=dark] .category-section .section-heading h2,
+    html[data-theme=dark] .category-section .text-link,
+    html[data-theme=dark] .category-link,
+    html[data-theme=dark] .featured-stores-heading h2,
+    html[data-theme=dark] .featured-stores-heading>.text-link,
+    html[data-theme=dark] .store-card-content h3,
+    html[data-theme=dark] .store-card-details b,
+    html[data-theme=dark] .about-caption b,
+    html[data-theme=dark] .about-title,
+    html[data-theme=dark] .about-points b,
+    html[data-theme=dark] .district-search-copy h2{color:var(--text-primary)}
+    html[data-theme=dark] .category-section .section-heading p,
+    html[data-theme=dark] .category-card small,
+    html[data-theme=dark] .featured-stores-heading p,
+    html[data-theme=dark] .store-card-place,
+    html[data-theme=dark] .store-card-description,
+    html[data-theme=dark] .store-card-details small,
+    html[data-theme=dark] .about-copy,
+    html[data-theme=dark] .about-caption span,
+    html[data-theme=dark] .about-points small,
+    html[data-theme=dark] .district-search-copy>p,
+    html[data-theme=dark] .district-social-proof>span{color:var(--text-secondary)}
+    html[data-theme=dark] .category-icon,
+    html[data-theme=dark] .featured-stores-badge,
+    html[data-theme=dark] .store-card-badge,
+    html[data-theme=dark] .hero-note,
+    html[data-theme=dark] .hero-culture-card{border-color:var(--border);background:var(--surface-raised);color:var(--text-primary)}
+    html[data-theme=dark] .category-icon{background:var(--surface-active);color:var(--text-accent)}
+    html[data-theme=dark] .bento-coffee,
+    html[data-theme=dark] .bento-farming,
+    html[data-theme=dark] .bento-craft,
+    html[data-theme=dark] .bento-herbal,
+    html[data-theme=dark] .bento-fashion{--tile-bg:var(--surface);--tile-color:var(--text-primary);--tile-muted:var(--text-secondary);border-color:var(--border)}
+    html[data-theme=dark] .bento-food,
+    html[data-theme=dark] .bento-all,
+    html[data-theme=dark] .bento-souvenir{--tile-bg:var(--color-background);--tile-color:#f1f5fb;--tile-muted:var(--text-secondary)}
+    html[data-theme=dark] .district-search-form,
+    html[data-theme=dark] .district-search-field select{border-color:var(--border);background:var(--surface-raised);color:var(--text-primary)}
+    html[data-theme=dark] .district-search-field>svg,
+    html[data-theme=dark] .district-search-chevron{stroke:var(--text-secondary)!important}
+    html[data-theme=dark] .district-search-divider{background:var(--border)}
+    html[data-theme=dark] .store-card-cover,
+    html[data-theme=dark] .store-card-logo{background:var(--color-surface-muted)}
+    html[data-theme=dark] .store-card-button{border-color:var(--gold);background:var(--gold);color:var(--text-on-action)}
+    html[data-theme=dark] .store-card-button:hover{border-color:var(--color-action-hover);background:var(--color-action-hover);color:var(--text-on-action)}
+    html[data-theme=dark] .district-search-submit{background:var(--gold);color:var(--text-on-action)}
+    html[data-theme=dark] .hero-note small,
+    html[data-theme=dark] .hero-culture-card small{color:var(--text-secondary)}
+    html[data-theme=dark] .hero-image-main,
+    html[data-theme=dark] .hero-image-small{background:#fff}
+    @media(prefers-reduced-motion:reduce){html[data-theme=dark] #intro{transition:none}}
+</style>
+@endpush
 @push('intro')
 <div id="intro" role="dialog" aria-modal="true" aria-label="Selamat datang di Warung Digital Pidie">
     <button class="intro-skip" type="button">Lewati</button>

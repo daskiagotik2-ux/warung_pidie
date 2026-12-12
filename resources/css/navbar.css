@@ -1,6 +1,6 @@
 .nav-account{position:relative;display:flex;align-items:center;gap:7px}
 .nav-account-trigger{display:flex;min-width:44px;min-height:44px;align-items:center;gap:9px;padding:4px 8px 4px 4px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--navy);font:inherit;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
-.nav-account-trigger:hover,.nav-account-trigger:focus-visible{border-color:#e8ebee;background:#f8f9fb;outline:none}
+.nav-account-trigger:hover,.nav-account-trigger:focus-visible{border-color:var(--line);background:var(--soft);outline:none}
 .nav-account.is-account-active .nav-account-trigger{border-color:#12274d;background:var(--navy);color:#fff}
 .nav-account.is-account-active .nav-account-trigger:hover,.nav-account.is-account-active .nav-account-trigger:focus-visible{background:var(--navy-deep)}
 .nav-account-avatar{position:relative;display:grid;width:38px;height:38px;flex:none;place-items:center;overflow:visible;border:2px solid #fff2d6;border-radius:50%;background:var(--navy);color:#fff;font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;box-shadow:0 0 0 1px #e9d8ad}
@@ -16,16 +16,16 @@
 .nav-account-chevron{font-size:10px;transition:transform .15s ease}
 .nav-account-trigger[aria-expanded=true] .nav-account-chevron{transform:rotate(180deg)}
 .nav-account-badge{position:absolute;top:-8px;right:0;padding:3px 7px;border:1px solid #f0dfb8;border-radius:20px;background:#fff4d8;color:#72520a;font-size:8px;font-weight:800;white-space:nowrap}
-.nav-account-dropdown{position:absolute;z-index:1030;top:calc(100% + 10px);right:0;width:min(270px,calc(100vw - 28px));padding:9px;border:1px solid #e8ebee;border-radius:14px;background:#fff;box-shadow:0 16px 38px rgba(16,43,70,.16);opacity:0;transform:translateY(-7px);transition:opacity .15s ease,transform .15s ease}
+.nav-account-dropdown{position:absolute;z-index:1030;top:calc(100% + 10px);right:0;width:min(270px,calc(100vw - 28px));padding:9px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 16px 38px rgba(16,43,70,.16);opacity:0;transform:translateY(-7px);transition:opacity .15s ease,transform .15s ease}
 .nav-account-dropdown[hidden]{display:none}
 .nav-account-dropdown.is-open{opacity:1;transform:translateY(0)}
 .nav-account-identity{display:grid;gap:4px;padding:11px 12px}
-.nav-account-identity strong{overflow-wrap:anywhere;color:var(--navy);font-size:13px;font-weight:800}
-.nav-account-identity span{overflow-wrap:anywhere;color:#77828d;font-size:11px}
-.nav-account-divider{height:1px;margin:5px 4px;background:#e9edf0}
-.nav-account-dropdown>a,.nav-account-logout{display:flex;width:100%;min-height:42px;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:#405164;font-family:inherit;font-size:12px;font-weight:600;text-align:left;text-decoration:none;transition:background .15s ease,color .15s ease;cursor:pointer}
+.nav-account-identity strong{overflow-wrap:anywhere;color:var(--ink);font-size:13px;font-weight:800}
+.nav-account-identity span{overflow-wrap:anywhere;color:var(--muted);font-size:11px}
+.nav-account-divider{height:1px;margin:5px 4px;background:var(--line)}
+.nav-account-dropdown>a,.nav-account-logout{display:flex;width:100%;min-height:42px;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--text-secondary);font-family:inherit;font-size:12px;font-weight:600;text-align:left;text-decoration:none;transition:background .15s ease,color .15s ease;cursor:pointer}
 .nav-account-dropdown>a i,.nav-account-logout i{width:16px;color:#a7822f;text-align:center}
-.nav-account-dropdown>a:hover,.nav-account-dropdown>a:focus-visible{background:#f3f5f7;color:var(--navy);outline:none}
+.nav-account-dropdown>a:hover,.nav-account-dropdown>a:focus-visible{background:var(--soft);color:var(--ink);outline:none}
 .nav-account-dropdown form{margin:0}
 .nav-account-logout{color:#a5363e}
 .nav-account-logout i{color:#b24b51}
@@ -66,10 +66,10 @@
 .mobile-bottom-nav{display:none}
 @media(max-width:991.98px){
     body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
-    .mobile-bottom-nav{position:fixed;z-index:1040;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(640px,calc(100% - 24px));min-height:70px;margin:0 auto;padding:7px;border:1px solid rgba(18,39,77,.08);border-radius:23px;background:rgba(255,255,255,.97);box-shadow:0 10px 32px rgba(16,43,70,.16);backdrop-filter:blur(14px)}
-    .mobile-nav-item{position:relative;display:flex;min-width:0;min-height:54px;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:5px 2px;border-radius:15px;color:#596675;font-size:9px;font-weight:600;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+    .mobile-bottom-nav{position:fixed;z-index:1040;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(640px,calc(100% - 24px));min-height:70px;margin:0 auto;padding:7px;border:1px solid var(--mobile-nav-border);border-radius:23px;background:var(--mobile-nav-background);box-shadow:0 10px 32px rgba(16,43,70,.16);backdrop-filter:blur(14px)}
+    .mobile-nav-item{position:relative;display:flex;min-width:0;min-height:54px;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:5px 2px;border-radius:15px;color:var(--mobile-nav-foreground);font-size:9px;font-weight:600;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
     .mobile-nav-item i{font-size:19px;line-height:1}
-    .mobile-nav-item.is-active{background:#fff4d8;color:var(--navy);font-weight:800}
+    .mobile-nav-item.is-active{background:var(--active-surface);color:var(--active-text);font-weight:800}
     .mobile-nav-item.is-active i{color:var(--gold-dark)}
     .mobile-nav-item:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 }

@@ -37,6 +37,31 @@
     @media(prefers-reduced-motion:reduce){.store-profile-field input,.store-profile-field select,.store-profile-field textarea,.store-upload-trigger,.store-profile-cancel,.store-profile-submit{transition:none}}
 </style>
 @endpush
+@push('styles')
+<style>
+    html[data-theme=dark] .store-profile-section{background:var(--color-background)}
+    html[data-theme=dark] .store-profile-card{border-color:var(--border);background:var(--surface)}
+    html[data-theme=dark] .store-profile-heading-icon{border-color:var(--border);background:var(--active-surface);color:var(--text-accent)}
+    html[data-theme=dark] .store-profile-heading h1,
+    html[data-theme=dark] .store-profile-field,
+    html[data-theme=dark] .store-upload-trigger,
+    html[data-theme=dark] .store-profile-cancel{color:var(--text-primary)}
+    html[data-theme=dark] .store-profile-heading p,
+    html[data-theme=dark] .store-profile-field span small{color:var(--text-secondary)}
+    html[data-theme=dark] .store-profile-eyebrow,
+    html[data-theme=dark] .store-upload-trigger i{color:var(--text-accent)}
+    html[data-theme=dark] .store-profile-field input:not([type=file]),
+    html[data-theme=dark] .store-profile-field select,
+    html[data-theme=dark] .store-profile-field textarea,
+    html[data-theme=dark] .store-upload-trigger,
+    html[data-theme=dark] .store-profile-cancel{border-color:var(--border);background:var(--surface-raised);color:var(--text-primary)}
+    html[data-theme=dark] .store-upload-box{border-color:var(--border);background:var(--surface-raised)}
+    html[data-theme=dark] .store-upload-box-logo>img{border-color:var(--border);background:#fff}
+    html[data-theme=dark] .store-profile-actions{border-color:var(--border)}
+    html[data-theme=dark] .store-profile-submit{border-color:var(--gold);background:var(--gold);color:var(--text-on-action)}
+    html[data-theme=dark] .store-profile-submit i{color:var(--text-on-action)}
+</style>
+@endpush
 @section('content')
 <section class="store-profile-section">
     <div class="store-profile-card">

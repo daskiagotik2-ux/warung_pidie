@@ -4,6 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+        (() => {
+            let theme = null;
+            try {
+                const savedTheme = localStorage.getItem('wdp-theme');
+                if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+            } catch {}
+            document.documentElement.dataset.theme = theme
+                || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        })();
+    </script>
     <title>@yield('title', 'Warung Digital Pidie') | Warung Digital Pidie</title>
     <meta name="description" content="@yield('meta_description', 'Belanja produk asli anak bangsa. Temukan produk berkualitas dari UMKM lokal Kabupaten Pidie.')">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo-aceh-pidie.jpg') }}">
@@ -29,6 +40,10 @@
                 <span class="brand-name">WARUNG DIGITAL <b>PIDIE</b><small>Belanja Produk Asli Anak Bangsa</small></span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
+            <button class="theme-toggle theme-toggle-header" type="button" data-theme-toggle aria-label="Ganti ke mode gelap" aria-pressed="false">
+                <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
+                <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
+            </button>
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <ul class="navbar-nav mx-auto">
                     @auth

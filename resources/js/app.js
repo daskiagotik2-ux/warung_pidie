@@ -1,6 +1,47 @@
 import './bootstrap';
 
 document.addEventListener('DOMContentLoaded', () => {
+    const themePreference = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+    let hasSavedTheme = false;
+
+    try {
+        const savedTheme = window.localStorage.getItem('wdp-theme');
+        hasSavedTheme = savedTheme === 'light' || savedTheme === 'dark';
+    } catch {}
+
+    const updateThemeButtons = (theme) => {
+        themeButtons.forEach((button) => {
+            const nextTheme = theme === 'dark' ? 'light' : 'dark';
+            button.setAttribute('aria-label', `Ganti ke mode ${nextTheme === 'dark' ? 'gelap' : 'terang'}`);
+            button.setAttribute('aria-pressed', String(theme === 'dark'));
+            const label = button.querySelector('[data-theme-label]');
+            if (label) label.textContent = `Mode ${nextTheme === 'dark' ? 'gelap' : 'terang'}`;
+        });
+    };
+
+    const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        updateThemeButtons(theme);
+        document.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+    };
+
+    updateThemeButtons(document.documentElement.dataset.theme || 'light');
+    themeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            hasSavedTheme = true;
+            applyTheme(theme);
+            try {
+                window.localStorage.setItem('wdp-theme', theme);
+            } catch {}
+        });
+    });
+
+    themePreference.addEventListener('change', (event) => {
+        if (!hasSavedTheme) applyTheme(event.matches ? 'dark' : 'light');
+    });
+
     document.querySelectorAll('img[data-fallback-src]').forEach((image) => {
         const useFallback = () => {
             if (image.dataset.fallbackApplied === 'true') return;

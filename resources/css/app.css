@@ -30,7 +30,8 @@
 .scroll-reveal-ready .is-visible{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){.scroll-reveal-ready main section,.scroll-reveal-ready main h1,.scroll-reveal-ready main h2,.scroll-reveal-ready main h3,.scroll-reveal-ready main h4,.scroll-reveal-ready main h5,.scroll-reveal-ready main h6,.scroll-reveal-ready main p,.scroll-reveal-ready main img,.scroll-reveal-ready main form,.scroll-reveal-ready main .section-kicker,.scroll-reveal-ready .category-card,.scroll-reveal-ready .product-card,.scroll-reveal-ready .store-card,.scroll-reveal-ready .bestseller-card,.scroll-reveal-ready .stat-card,.scroll-reveal-ready .order-row,.scroll-reveal-ready .dashboard-links>a,.scroll-reveal-ready .site-footer{opacity:1;translate:0 0;transition:none}}
 
-:root{--color-primary:#12274d;--color-identity:#b3162a;--color-action:#c9a24b;--color-action-hover:#b68b35;--color-background:#fff;--color-surface-muted:#f3f4f6;--navy:var(--color-primary);--navy-deep:#0b1c38;--red:var(--color-identity);--gold:var(--color-action);--gold-dark:var(--color-action-hover);--ink:#263447;--muted:#6b7280;--paper:var(--color-background);--soft:var(--color-surface-muted);--line:#e5e7eb;--shadow:0 12px 40px rgba(18,39,77,.08)}
+:root{color-scheme:light;--color-primary:#12274d;--color-identity:#b3162a;--color-action:#c9a24b;--color-action-hover:#b68b35;--color-background:#fff;--color-surface-muted:#f3f4f6;--surface:#fff;--surface-raised:#fff;--surface-contrast:#f8f9fa;--surface-active:#e9eef5;--text-primary:#263447;--text-secondary:#6b7280;--text-placeholder:#6b7280;--text-accent:#9a7010;--text-danger:#b3162a;--text-on-action:#12274d;--border:#e5e7eb;--active-surface:#fff4d8;--active-text:#12274d;--navy:var(--color-primary);--navy-deep:#0b1c38;--red:var(--color-identity);--gold:var(--color-action);--gold-dark:var(--color-action-hover);--ink:var(--text-primary);--muted:var(--text-secondary);--paper:var(--color-background);--soft:var(--color-surface-muted);--line:var(--border);--shadow:0 12px 40px rgba(18,39,77,.08)}
+:root{--mobile-nav-background:rgba(255,255,255,.97);--mobile-nav-border:rgba(18,39,77,.08);--mobile-nav-foreground:#596675}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}h1,h2,h3,h4,h5,.brand-name{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.04em}a{color:inherit;text-decoration:none}button{font-family:inherit}img{max-width:100%}.container{max-width:1200px}.announcement{height:34px;background:var(--navy-deep);color:#eaf1f6;font-size:11px;letter-spacing:.025em;display:flex;align-items:center}.announcement i{color:var(--gold)}.site-nav{background:rgba(255,255,255,.97);border-bottom:1px solid rgba(16,45,75,.07);backdrop-filter:blur(14px);z-index:1020}.navbar{min-height:78px}.brand-lockup{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}.brand-logo{width:62px;height:62px;flex:none;object-fit:contain;border-radius:8px;background:#fff}.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--navy);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 6px 12px #102d4b26}.brand-name{font-size:12px;line-height:1.15;letter-spacing:.02em;color:var(--navy);display:flex;flex-direction:column}.brand-name b{color:var(--red)}.brand-name small{font-family:'DM Sans',sans-serif;color:#84909a;font-size:9px;font-weight:500;letter-spacing:.01em;margin-top:3px}.navbar-nav{gap:4px}.navbar-nav .nav-link{color:#4d5c69;font-size:13px;font-weight:600;padding:12px 10px!important}.navbar-nav .nav-link:hover,.nav-login:hover{color:var(--red)}.nav-actions{display:flex;align-items:center;gap:16px}.nav-actions form{margin:0}.nav-icon-link{display:flex;align-items:center;gap:6px;position:relative;font-size:12px;font-weight:600;color:var(--navy)}.nav-icon-link i{font-size:18px}.cart-badge{position:absolute;background:var(--red);color:white;border-radius:20px;min-width:16px;height:16px;font-size:9px;text-align:center;line-height:16px;top:-8px;left:11px}.nav-login{font-size:12px;font-weight:700;color:var(--navy)}.nav-logout{font-size:12px;text-decoration:none;color:#667!important;padding:5px!important}.btn{border-radius:8px;font-weight:700;letter-spacing:-.01em;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #102d4b20}.btn-gold{background:var(--gold);border:1px solid var(--gold);color:var(--navy);font-weight:800}.btn-gold:hover,.btn-gold:focus{background:#f2c64f;border-color:#f2c64f;color:var(--navy)}.btn-outline-navy{border:1px solid #cad4dc;color:var(--navy);font-weight:700}.btn-outline-navy:hover{background:var(--navy);border-color:var(--navy);color:white}.btn-navy{background:var(--navy);color:white;border:1px solid var(--navy)}.btn-navy:hover{background:var(--navy-deep);color:white}.flash-wrap{position:relative;z-index:10;margin-top:14px}.flash-wrap .alert{margin-bottom:0}
 
 .hero-section{background:var(--navy);position:relative;overflow:hidden;color:white}.hero-section:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 82% 55%,#1d4565 0,transparent 42%),linear-gradient(115deg,transparent 50%,#ffffff05 50%);pointer-events:none}.hero-content{min-height:505px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px;padding:58px 0 42px;position:relative}.hero-copy{max-width:590px}.eyebrow,.section-kicker{text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:800;color:var(--red)}.eyebrow{display:flex;align-items:center;gap:9px;color:#edc66d;margin-bottom:22px}.eyebrow span{width:23px;height:1px;background:var(--gold)}.hero-copy h1{font-size:clamp(43px,5.2vw,65px);line-height:1.06;margin:0 0 18px;max-width:650px}.hero-copy h1 em,.about-title em,.join-panel h2 em,.page-hero h1 em{font-style:normal;color:var(--gold)}.hero-lead{font-size:17px;font-weight:600;line-height:1.6;color:#edf2f6;max-width:510px;margin-bottom:10px}.hero-description{font-size:13px;color:#c5d1db;line-height:1.8;max-width:500px}.hero-buttons{display:flex;gap:12px;margin-top:25px}.hero-buttons .btn{font-size:13px;padding:13px 18px}.hero-benefits{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#d9e3eb;font-size:10px}.hero-benefits span{display:flex;align-items:center;gap:6px}.hero-benefits i{color:var(--gold);font-size:14px}.hero-visual{height:370px;position:relative}.hero-image-main{position:absolute;width:75%;height:325px;right:5%;top:8px;border-radius:160px 160px 22px 22px;overflow:hidden;border:5px solid #ffffff17}.hero-image-main img,.hero-image-small img{width:100%;height:100%;object-fit:cover}.hero-image-main:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#071a28a8)}.hero-image-small{position:absolute;left:1%;bottom:18px;width:36%;height:148px;border:6px solid var(--navy);border-radius:17px;overflow:hidden;box-shadow:0 14px 35px #06162577}.hero-stamp{position:absolute;right:1%;bottom:2px;width:107px;height:107px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(8deg);box-shadow:0 8px 20px #0003}.hero-stamp i{font-size:14px;color:var(--red)}.hero-stamp b{font-size:14px}.hero-stamp small{font-size:10px}.hero-note{position:absolute;top:44px;left:2%;display:flex;align-items:center;gap:9px;background:white;color:var(--ink);padding:11px 15px;border-radius:9px;box-shadow:var(--shadow)}.note-icon{width:32px;height:32px;border-radius:9px;background:#fff2cf;color:#b78404;display:grid;place-items:center}.hero-note b,.hero-note small{display:block}.hero-note b{font-size:10px}.hero-note small{font-size:9px;color:var(--muted);margin-top:3px}.trust-strip{border-top:1px solid #ffffff21;display:flex;justify-content:space-between;padding:18px 0;color:#e0e8ef;font-size:11px}.trust-strip span{display:flex;gap:8px;align-items:center}.trust-strip i{font-size:15px;color:var(--gold)}
@@ -92,3 +93,371 @@
 .detail-actions{flex-wrap:wrap}
 .detail-actions .detail-cart-button,.detail-actions .detail-buy-button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;flex:1 1 190px}
 @media(max-width:575.98px){.detail-actions .detail-cart-button,.detail-actions .detail-buy-button{flex-basis:100%;width:100%}}
+
+html[data-theme=dark]{
+    color-scheme:dark;
+    --color-background:#0b1220;
+    --color-surface-muted:#0f1b33;
+    --surface:#16233f;
+    --surface-raised:#1b2b49;
+    --surface-contrast:#1b2b49;
+    --surface-active:#29446d;
+    --text-primary:#e7edf5;
+    --text-secondary:#b6c2d2;
+    --text-placeholder:#b6c2d2;
+    --text-accent:#e5ca86;
+    --text-danger:#f29ba5;
+    --text-on-action:#12274d;
+    --border:#30405b;
+    --active-surface:#3a321f;
+    --active-text:#f6dfa3;
+    --mobile-nav-background:rgba(22,35,63,.97);
+    --mobile-nav-border:var(--border);
+    --mobile-nav-foreground:#c1ccdc;
+    --color-action:#d7b76b;
+    --color-action-hover:#e8c873;
+    --gold:var(--color-action);
+    --gold-dark:var(--color-action-hover);
+    --ink:var(--text-primary);
+    --muted:var(--text-secondary);
+    --paper:var(--surface);
+    --soft:var(--color-surface-muted);
+    --line:var(--border);
+    --shadow:0 12px 36px rgba(0,0,0,.24);
+}
+html,body{background-color:var(--color-background)}
+body{transition:background-color .25s ease,color .25s ease}
+.category-section,.bestseller-section,.district-section,.about-section,.featured-stores,.account-page,.admin-page,.auth-section,.store-hero,.login-page,.register-page,.store-profile-section{transition:background-color .25s ease,background .25s ease}
+.navbar-nav .nav-link,.nav-icon-link,.mobile-nav-item{transition:color .25s ease,background-color .25s ease}
+.site-nav,.nav-account-dropdown,.mobile-bottom-nav,.account-navigation,.account-mini-profile,.account-stat,.address-card,.profile-summary-card,.profile-form-card,.account-empty-state,.category-card,.product-card,.bestseller-card,.store-card,.cart-items,.summary-card,.checkout-card,.order-row,.dashboard-links>a,.stat-card,.dashboard-table-wrap,.chart-card,.admin-sidebar,.admin-stat-card,.admin-panel,.admin-capability-note,.login-shell,.login-form-panel,.register-shell,.register-form-panel,.store-profile-card,.category-list,.district-search-card,.store-card-premium,.form-control,.form-select,.page-link,.modal-content{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .22s ease,transform .22s ease,opacity .15s ease}
+.theme-toggle{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:700 12px 'DM Sans',sans-serif;cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.theme-toggle:hover,.theme-toggle:focus-visible{border-color:var(--gold);background:var(--soft);outline:2px solid transparent;box-shadow:0 0 0 3px rgba(201,162,75,.22)}
+.theme-toggle-header{position:relative;z-index:1;flex:none;margin-left:8px}
+.theme-toggle-account{width:100%;justify-content:flex-start;border:0;background:transparent;color:inherit;text-align:left}
+html[data-theme=light] .theme-icon-light,html[data-theme=dark] .theme-icon-dark{display:none}
+.theme-toggle i{font-size:17px}
+html[data-theme=dark] body{color:var(--ink)}
+html[data-theme=dark] .site-nav,
+html[data-theme=dark] .nav-account-dropdown,
+html[data-theme=dark] .mobile-bottom-nav,
+html[data-theme=dark] .account-navigation,
+html[data-theme=dark] .account-mini-profile,
+html[data-theme=dark] .account-stat,
+html[data-theme=dark] .address-card,
+html[data-theme=dark] .profile-summary-card,
+html[data-theme=dark] .profile-form-card,
+html[data-theme=dark] .account-empty-state,
+html[data-theme=dark] .auth-card,
+html[data-theme=dark] .product-card,
+html[data-theme=dark] .category-card:not(.category-all),
+html[data-theme=dark] .bestseller-card,
+html[data-theme=dark] .store-card,
+html[data-theme=dark] .cart-items,
+html[data-theme=dark] .summary-card,
+html[data-theme=dark] .checkout-card,
+html[data-theme=dark] .order-row,
+html[data-theme=dark] .dashboard-links>a,
+html[data-theme=dark] .stat-card,
+html[data-theme=dark] .dashboard-table-wrap,
+html[data-theme=dark] .chart-card,
+html[data-theme=dark] .admin-sidebar,
+html[data-theme=dark] .admin-stat-card,
+html[data-theme=dark] .admin-panel,
+html[data-theme=dark] .admin-capability-note,
+html[data-theme=dark] .admin-page-content .payment-disclaimer,
+html[data-theme=dark] .admin-page-content .admin-create-form,
+html[data-theme=dark] .admin-page-content .table-action,
+html[data-theme=dark] .admin-confirm-modal .modal-content{
+    border-color:var(--line);
+    background-color:var(--surface);
+    color:var(--ink);
+}
+html[data-theme=dark] .category-section,
+html[data-theme=dark] .bestseller-section,
+html[data-theme=dark] .district-section,
+html[data-theme=dark] .about-section,
+html[data-theme=dark] .featured-stores,
+html[data-theme=dark] .account-page,
+html[data-theme=dark] .admin-page,
+html[data-theme=dark] .auth-section,
+html[data-theme=dark] .store-hero{
+    background:var(--color-background);
+}
+html[data-theme=dark] .account-local-promo,
+html[data-theme=dark] .empty-state,
+html[data-theme=dark] .filter-bar,
+html[data-theme=dark] .district-inner,
+html[data-theme=dark] .payment-disclaimer,
+html[data-theme=dark] .delivery-box,
+html[data-theme=dark] .admin-today,
+html[data-theme=dark] .admin-page-content .dashboard-table thead th,
+html[data-theme=dark] .admin-orders-table th{
+    border-color:var(--line);
+    background:var(--color-surface-muted);
+    color:var(--ink);
+}
+html[data-theme=dark] .section-heading h2,
+html[data-theme=dark] .auth-card h1,
+html[data-theme=dark] .form-stack label,
+html[data-theme=dark] .product-info h3,
+html[data-theme=dark] .product-card-bottom strong,
+html[data-theme=dark] .bestseller-card h3,
+html[data-theme=dark] .bestseller-card>div>b,
+html[data-theme=dark] .category-card b,
+html[data-theme=dark] .detail-copy h1,
+html[data-theme=dark] .detail-price,
+html[data-theme=dark] .detail-stock b,
+html[data-theme=dark] .seller-info b,
+html[data-theme=dark] .detail-description h2,
+html[data-theme=dark] .store-profile h1,
+html[data-theme=dark] .cart-item-name,
+html[data-theme=dark] .cart-item-details b,
+html[data-theme=dark] .summary-card h2,
+html[data-theme=dark] .checkout-card h2,
+html[data-theme=dark] .summary-row b,
+html[data-theme=dark] .summary-total,
+html[data-theme=dark] .field-label,
+html[data-theme=dark] .payment-options b,
+html[data-theme=dark] .checkout-product>span,
+html[data-theme=dark] .checkout-product>b,
+html[data-theme=dark] .order-confirm h1,
+html[data-theme=dark] .delivery-box,
+html[data-theme=dark] .order-info b,
+html[data-theme=dark] .order-price,
+html[data-theme=dark] .dashboard-title-row h1,
+html[data-theme=dark] .section-space>.container>h1,
+html[data-theme=dark] .stat-card b,
+html[data-theme=dark] .dashboard-table td,
+html[data-theme=dark] .dashboard-table td a,
+html[data-theme=dark] .account-mini-profile-copy strong,
+html[data-theme=dark] .table-product b,
+html[data-theme=dark] .admin-page-header h1,
+html[data-theme=dark] .admin-subpage-header h1,
+html[data-theme=dark] .admin-panel-heading h2,
+html[data-theme=dark] .admin-order-number,
+html[data-theme=dark] .admin-stat-card>strong,
+html[data-theme=dark] .admin-capability-note b,
+html[data-theme=dark] .admin-capability-note>a,
+html[data-theme=dark] .account-page-heading h1,
+html[data-theme=dark] .account-content>h1,
+html[data-theme=dark] .account-page .section-heading h1,
+html[data-theme=dark] .account-section-heading h2,
+html[data-theme=dark] .account-empty-state h2,
+html[data-theme=dark] .account-local-promo h2,
+html[data-theme=dark] .account-stat strong,
+html[data-theme=dark] .account-stat span,
+html[data-theme=dark] .account-stat-label,
+html[data-theme=dark] .account-page-heading p,
+html[data-theme=dark] .account-page .section-heading p,
+html[data-theme=dark] .profile-summary-copy h2,
+html[data-theme=dark] .profile-summary-copy p,
+html[data-theme=dark] .account-card-heading h2,
+html[data-theme=dark] .account-card-heading p,
+html[data-theme=dark] .profile-field-label,
+html[data-theme=dark] .profile-field-error,
+html[data-theme=dark] .account-page .section-kicker,
+html[data-theme=dark] .profile-photo-hint,
+html[data-theme=dark] .profile-form-footer>span,
+html[data-theme=dark] .account-local-promo p,
+html[data-theme=dark] .account-navigation a,
+html[data-theme=dark] .account-navigation form button,
+html[data-theme=dark] .admin-sidebar-nav>a,
+html[data-theme=dark] .admin-sidebar-nav>form>button,
+html[data-theme=dark] .admin-orders-table td,
+html[data-theme=dark] .admin-page-content .dashboard-table tbody td,
+html[data-theme=dark] .admin-page-header p,
+html[data-theme=dark] .admin-subpage-header p,
+html[data-theme=dark] .admin-stat-label,
+html[data-theme=dark] .admin-panel-heading p,
+html[data-theme=dark] .admin-orders-table td small,
+html[data-theme=dark] .admin-empty-state,
+html[data-theme=dark] .admin-sidebar-profile small,
+html[data-theme=dark] .admin-page-content .dashboard-table thead th,
+html[data-theme=dark] .catalog-summary,
+html[data-theme=dark] .detail-copy>p,
+html[data-theme=dark] .detail-stock,
+html[data-theme=dark] .product-location,
+html[data-theme=dark] .store-meta,
+html[data-theme=dark] .store-body p,
+html[data-theme=dark] .summary-row,
+html[data-theme=dark] .secure-note,
+html[data-theme=dark] .order-info small,
+html[data-theme=dark] .dashboard-table th,
+html[data-theme=dark] .shipping-details,
+html[data-theme=dark] .shipping-field,
+html[data-theme=dark] .shipping-field small{
+    color:var(--ink);
+}
+html[data-theme=dark] .section-kicker,
+html[data-theme=dark] .product-category,
+html[data-theme=dark] .store-place,
+html[data-theme=dark] .about-title em,
+html[data-theme=dark] .admin-sidebar-nav>form>button,
+html[data-theme=dark] .admin-sidebar-nav>form>button i,
+html[data-theme=dark] .nav-account-logout,
+html[data-theme=dark] .nav-account-logout i,
+html[data-theme=dark] .remove-item:hover,
+html[data-theme=dark] .profile-field-error,
+html[data-theme=dark] .table-danger{
+    color:var(--text-danger);
+}
+html[data-theme=dark] .category-heading-kicker,
+html[data-theme=dark] .product-card-bottom small,
+html[data-theme=dark] .product-card-bottom small span,
+html[data-theme=dark] .store-rating,
+html[data-theme=dark] .empty-icon,
+html[data-theme=dark] .admin-sidebar-nav>a i,
+html[data-theme=dark] .admin-sidebar-nav>form>button i{
+    color:var(--text-accent);
+}
+html[data-theme=dark] .navbar-nav .nav-link,
+html[data-theme=dark] .nav-icon-link,
+html[data-theme=dark] .nav-account-trigger,
+html[data-theme=dark] .nav-account-identity strong,
+html[data-theme=dark] .nav-account-dropdown>a,
+html[data-theme=dark] .nav-account-logout,
+html[data-theme=dark] .brand-name,
+html[data-theme=dark] .nav-account-dropdown>a:hover,
+html[data-theme=dark] .nav-account-dropdown>a:focus-visible,
+html[data-theme=dark] .brand-name b,
+html[data-theme=dark] .navbar-nav .nav-link:hover{
+    color:var(--ink);
+}
+html[data-theme=dark] .brand-logo,
+html[data-theme=dark] .nav-search input,
+html[data-theme=dark] .catalog-search,
+html[data-theme=dark] .filter-bar input,
+html[data-theme=dark] .filter-bar select,
+html[data-theme=dark] .detail-actions input,
+html[data-theme=dark] .cart-quantity input,
+html[data-theme=dark] .form-control,
+html[data-theme=dark] .form-select,
+html[data-theme=dark] .form-stack input,
+html[data-theme=dark] .form-stack select,
+html[data-theme=dark] .form-stack textarea,
+html[data-theme=dark] .admin-create-form input,
+html[data-theme=dark] .admin-inline-form input,
+html[data-theme=dark] .admin-inline-form select,
+html[data-theme=dark] .shipping-field input{
+    border-color:var(--line);
+    background-color:var(--surface-raised);
+    color:var(--ink);
+}
+html[data-theme=dark] input::placeholder,
+html[data-theme=dark] textarea::placeholder{
+    color:#aab8ca;
+    opacity:1;
+}
+html[data-theme=dark] .nav-search input:focus,
+html[data-theme=dark] .form-control:focus,
+html[data-theme=dark] .form-select:focus{
+    border-color:var(--gold);
+    background-color:var(--surface-raised);
+    color:var(--ink);
+}
+html[data-theme=dark] .nav-search button,
+html[data-theme=dark] .cart-quantity button,
+html[data-theme=dark] .remove-item{
+    color:var(--text-secondary);
+}
+html[data-theme=dark] .mobile-bottom-nav{border-color:var(--mobile-nav-border);background:var(--mobile-nav-background)}
+html[data-theme=dark] .mobile-nav-item{color:#c1ccdc}
+html[data-theme=dark] .mobile-nav-item.is-active{background:var(--active-surface);color:var(--active-text)}
+html[data-theme=dark] .account-navigation a:hover,
+html[data-theme=dark] .account-navigation form button:hover,
+html[data-theme=dark] .admin-sidebar-nav>a:hover,
+html[data-theme=dark] .admin-sidebar-nav>form>button:hover,
+html[data-theme=dark] .admin-mobile-trigger{
+    border-color:var(--line);
+    background:var(--surface-raised);
+    color:var(--ink);
+}
+html[data-theme=dark] .account-navigation a.active,
+html[data-theme=dark] .admin-sidebar-nav>a.active,
+html[data-theme=dark] .btn-navy,
+html[data-theme=dark] .admin-page-content .table-action:hover{
+    background:var(--surface-active);
+    color:#f1f5fb;
+}
+html[data-theme=dark] .btn-outline-navy{
+    border-color:var(--border);
+    background:var(--surface);
+    color:var(--text-primary);
+}
+html[data-theme=dark] .btn-outline-navy:hover{
+    border-color:var(--gold);
+    background:var(--surface-active);
+    color:var(--text-primary);
+}
+html[data-theme=dark] .payment-options label{
+    border-color:var(--line);
+    background:var(--surface);
+    color:var(--ink);
+}
+html[data-theme=dark] .payment-options label:has(input:checked){border-color:var(--gold);background:#292c35}
+html[data-theme=dark] .product-tag{background:#3a321f;color:#f6dfa3}
+html[data-theme=dark] .tag-red{background:#45232a;color:#ffd2d5}
+html[data-theme=dark] .product-quick,
+html[data-theme=dark] .add-cart,
+html[data-theme=dark] .store-rating,
+html[data-theme=dark] .empty-icon{border-color:var(--line);background:var(--surface-raised)}
+html[data-theme=dark] .auth-card>p,
+html[data-theme=dark] .form-stack,
+html[data-theme=dark] .auth-switch{color:var(--text-secondary)}
+html[data-theme=dark] .detail-image,
+html[data-theme=dark] .product-image,
+html[data-theme=dark] .cart-item-image{background:var(--color-surface-muted)}
+html[data-theme=dark] .store-rating{color:var(--text-primary)}
+html[data-theme=dark] .empty-icon{color:var(--text-accent)}
+html[data-theme=dark] .dashboard-table,
+html[data-theme=dark] .admin-orders-table{
+    --bs-table-color:var(--ink);
+    --bs-table-bg:var(--surface);
+    --bs-table-border-color:var(--line);
+    --bs-table-striped-bg:var(--surface-raised);
+    --bs-table-striped-color:var(--ink);
+    --bs-table-hover-bg:var(--surface-raised);
+    --bs-table-hover-color:var(--ink);
+}
+html[data-theme=dark] .dashboard-table th,
+html[data-theme=dark] .admin-orders-table th{border-color:var(--line);background:var(--surface-raised);color:var(--text-secondary)}
+html[data-theme=dark] .dashboard-table td,
+html[data-theme=dark] .admin-orders-table td{border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] .page-link{border-color:var(--line);background:var(--surface);color:var(--ink)}
+html[data-theme=dark] .page-item.active .page-link{border-color:#29446d;background:#29446d;color:#fff}
+html[data-theme=dark] .modal-content{border-color:var(--line);background:var(--surface);color:var(--ink)}
+html[data-theme=dark] .modal-header,
+html[data-theme=dark] .modal-footer{border-color:var(--line)}
+html[data-theme=dark] .btn-close{filter:invert(1) grayscale(100%) brightness(200%)}
+html[data-theme=dark] .alert-success{--bs-alert-bg:#173324;--bs-alert-color:#c8f2d5;--bs-alert-border-color:#28583b}
+html[data-theme=dark] .alert-info{--bs-alert-bg:#162f49;--bs-alert-color:#cce7ff;--bs-alert-border-color:#285076}
+html[data-theme=dark] .alert-danger{--bs-alert-bg:#431f2a;--bs-alert-color:#ffd4d9;--bs-alert-border-color:#73313d}
+html[data-theme=dark] .status-pending{background:#3a321f;color:#f6dfa3}
+html[data-theme=dark] .status-processing{background:#193657;color:#c5e0ff}
+html[data-theme=dark] .status-shipped{background:#302747;color:#e0d2ff}
+html[data-theme=dark] .status-completed{background:#193b2b;color:#c4efd3}
+html[data-theme=dark] .status-cancelled{background:#45232a;color:#ffd2d5}
+html[data-theme=dark] .admin-orders-table .status-pending,
+html[data-theme=dark] .account-page .status-pending{background:#3a321f;color:#f6dfa3}
+html[data-theme=dark] .admin-orders-table .status-processing,
+html[data-theme=dark] .account-page .status-processing{background:#193657;color:#c5e0ff}
+html[data-theme=dark] .admin-orders-table .status-shipped,
+html[data-theme=dark] .account-page .status-shipped{background:#302747;color:#e0d2ff}
+html[data-theme=dark] .admin-orders-table .status-completed,
+html[data-theme=dark] .account-page .status-completed{background:#193b2b;color:#c4efd3}
+html[data-theme=dark] .admin-orders-table .status-cancelled,
+html[data-theme=dark] .account-page .status-cancelled{background:#45232a;color:#ffd2d5}
+html[data-theme=dark] .seller-order-pending{border-color:#8b6a2c!important;background:#302a1d!important}
+html[data-theme=dark] .seller-order-notice{border-color:#80652d;background:#302a1d;color:#f3dda5}
+html[data-theme=dark] .seller-order-notice small{color:#dbc995}
+html[data-theme=dark] .site-footer{background:#080f1c}
+html[data-theme=dark] .brand-logo{background:#fff}
+html[data-theme=dark] .theme-toggle-account{background:transparent}
+@media(max-width:991.98px){
+    .theme-toggle-header{margin-left:auto}
+    .site-nav .container{column-gap:8px}
+    .account-navigation .theme-toggle-account{width:auto;min-width:max-content;flex:none}
+}
+@media(prefers-reduced-motion:reduce){
+    body,.theme-toggle,.category-section,.bestseller-section,.district-section,.about-section,.featured-stores,.account-page,.admin-page,.auth-section,.store-hero,.login-page,.register-page,.store-profile-section,.navbar-nav .nav-link,.nav-icon-link,.mobile-nav-item,.site-nav,.nav-account-dropdown,.mobile-bottom-nav,.account-navigation,.account-mini-profile,.account-stat,.address-card,.profile-summary-card,.profile-form-card,.account-empty-state,.category-card,.product-card,.bestseller-card,.store-card,.cart-items,.summary-card,.checkout-card,.order-row,.dashboard-links>a,.stat-card,.dashboard-table-wrap,.chart-card,.admin-sidebar,.admin-stat-card,.admin-panel,.admin-capability-note,.login-shell,.login-form-panel,.register-shell,.register-form-panel,.store-profile-card,.category-list,.district-search-card,.store-card-premium,.form-control,.form-select,.page-link,.modal-content{transition:none}
+}

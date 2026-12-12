@@ -75,7 +75,9 @@
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     const salesCanvas = document.getElementById('salesChart');
     if (salesCanvas && window.Chart) {
-        new Chart(salesCanvas, {
+        const chartTextColor = () => getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim();
+        const chartGridColor = () => document.documentElement.dataset.theme === 'dark' ? 'rgba(182,194,210,.16)' : 'rgba(18,39,77,.08)';
+        const salesChart = new Chart(salesCanvas, {
             type: 'bar',
             data: {
                 labels: sales.map((item) => monthNames[Number(item.month) - 1] ?? item.month),
@@ -85,10 +87,16 @@
                 responsive: true,
                 plugins: { legend: { display: false } },
                 scales: {
-                    x: { grid: { display: false } },
-                    y: { beginAtZero: true, ticks: { callback: (value) => `Rp${new Intl.NumberFormat('id-ID', { notation: 'compact' }).format(value) }` } },
+                    x: { grid: { display: false }, ticks: { color: chartTextColor() } },
+                    y: { beginAtZero: true, grid: { color: chartGridColor() }, ticks: { color: chartTextColor(), callback: (value) => `Rp${new Intl.NumberFormat('id-ID', { notation: 'compact' }).format(value) }` } },
                 },
             },
+        });
+        document.addEventListener('themechange', () => {
+            salesChart.options.scales.x.ticks.color = chartTextColor();
+            salesChart.options.scales.y.ticks.color = chartTextColor();
+            salesChart.options.scales.y.grid.color = chartGridColor();
+            salesChart.update('none');
         });
     }
 </script>

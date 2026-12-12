@@ -14,6 +14,11 @@
         <a class="{{ $active === 'addresses' ? 'active' : '' }}" href="{{ route('addresses.index') }}" @if($active === 'addresses') aria-current="page" @endif><i class="bi bi-geo-alt"></i> Alamat</a>
         <a class="{{ $active === 'wishlist' ? 'active' : '' }}" href="{{ route('wishlist.index') }}" @if($active === 'wishlist') aria-current="page" @endif><i class="bi bi-heart"></i> Wishlist</a>
         <div class="account-navigation-divider" aria-hidden="true"></div>
+        <button class="theme-toggle theme-toggle-account" type="button" data-theme-toggle aria-label="Ganti ke mode gelap" aria-pressed="false">
+            <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
+            <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
+            <span data-theme-label>Mode gelap</span>
+        </button>
         <a href="{{ route('account.edit') }}#ubah-password"><i class="bi bi-shield-lock"></i> Ubah Password</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf

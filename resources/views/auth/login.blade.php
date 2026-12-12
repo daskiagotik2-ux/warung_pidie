@@ -153,7 +153,35 @@
     @media(prefers-reduced-motion:reduce){.login-heritage-products img,.login-input-wrap,.login-submit,.login-submit i,.login-path-option{transition:none}}
 </style>
 @endpush
-
+@push('styles')
+<style>
+    html[data-theme=dark] .login-page{background-color:var(--color-background)}
+    html[data-theme=dark] .login-shell,
+    html[data-theme=dark] .login-form-panel{border-color:var(--border);background:var(--surface)}
+    html[data-theme=dark] .login-brand,
+    html[data-theme=dark] .login-form-inner h2,
+    html[data-theme=dark] .login-form>label,
+    html[data-theme=dark] .login-password-heading label,
+    html[data-theme=dark] .login-path-option:hover,
+    html[data-theme=dark] .login-path-option.is-active,
+    html[data-theme=dark] .login-register a{color:var(--text-primary)}
+    html[data-theme=dark] .login-form-kicker{color:var(--text-accent)}
+    html[data-theme=dark] .login-form-description,
+    html[data-theme=dark] .login-path-description,
+    html[data-theme=dark] .login-register,
+    html[data-theme=dark] .login-form-note,
+    html[data-theme=dark] .login-remember{color:var(--text-secondary)}
+    html[data-theme=dark] .login-path-options{border-color:var(--border);background:var(--color-surface-muted)}
+    html[data-theme=dark] .login-path-option{color:var(--text-secondary)}
+    html[data-theme=dark] .login-path-option:hover,
+    html[data-theme=dark] .login-path-option.is-active{border-color:var(--border);background:var(--surface-active)}
+    html[data-theme=dark] .login-input-wrap{border-color:var(--border);background:var(--surface-raised)}
+    html[data-theme=dark] .login-input-wrap input{color:var(--text-primary)}
+    html[data-theme=dark] .login-input-wrap input::placeholder{color:var(--text-placeholder)}
+    html[data-theme=dark] .login-password-toggle{color:var(--text-secondary)}
+    html[data-theme=dark] .login-password-toggle:hover{background:var(--surface-active);color:var(--text-primary)}
+</style>
+@endpush
 @push('scripts')
 <script>
     const loginPathOptions = Array.from(document.querySelectorAll('[data-login-path]'));

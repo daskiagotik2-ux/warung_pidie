@@ -158,7 +158,31 @@
     @media(prefers-reduced-motion:reduce){.register-heritage-products img,.register-input-wrap,.register-role-card,.register-role-check,.register-submit,.register-submit i{transition:none}}
 </style>
 @endpush
-
+@push('styles')
+<style>
+    html[data-theme=dark] .register-page{background-color:var(--color-background)}
+    html[data-theme=dark] .register-shell,
+    html[data-theme=dark] .register-form-panel{border-color:var(--border);background:var(--surface)}
+    html[data-theme=dark] .register-form-inner>h2,
+    html[data-theme=dark] .register-field-label,
+    html[data-theme=dark] .register-role-field legend,
+    html[data-theme=dark] .register-role-copy b,
+    html[data-theme=dark] .register-login a{color:var(--text-primary)}
+    html[data-theme=dark] .register-form-kicker{color:var(--text-accent)}
+    html[data-theme=dark] .register-form-description,
+    html[data-theme=dark] .register-field-label span,
+    html[data-theme=dark] .register-role-copy small,
+    html[data-theme=dark] .register-login{color:var(--text-secondary)}
+    html[data-theme=dark] .register-input-wrap,
+    html[data-theme=dark] .register-role-card{border-color:var(--border);background:var(--surface-raised)}
+    html[data-theme=dark] .register-input-wrap input{color:var(--text-primary)}
+    html[data-theme=dark] .register-input-wrap input::placeholder{color:var(--text-placeholder)}
+    html[data-theme=dark] .register-role-card:has(input:checked){border-color:var(--gold);background:var(--active-surface)}
+    html[data-theme=dark] .register-role-icon{background:var(--surface-active);color:var(--text-accent)}
+    html[data-theme=dark] .register-password-toggle{color:var(--text-secondary)}
+    html[data-theme=dark] .register-password-toggle:hover{background:var(--surface-active);color:var(--text-primary)}
+</style>
+@endpush
 @push('scripts')
 <script>
     document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
